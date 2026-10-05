@@ -5,9 +5,15 @@ namespace ModMiiDownloader.Controls;
 
 using ModMiiDownloader.Model;
 using ModMiiDownloader.Resources;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Runtime.CompilerServices;
 
-public sealed class DownloadEntry {
-    public DownloadEntry(DownloadItemInfo info, string page, string category) {
+public sealed class DownloadEntry : INotifyPropertyChanged
+{
+    public DownloadEntry(DownloadItemInfo info, string page, string category)
+    {
         Info = info;
         Id = info.Id;
         Name = info.Name;
@@ -15,14 +21,16 @@ public sealed class DownloadEntry {
         Category = category;
     }
 
-    public DownloadEntry(string id, string name, string iconKey) {
+    public DownloadEntry(string id, string name, string iconKey)
+    {
         Id = id;
         Name = name;
         IsCheckBox = true;
         CheckBoxIconKey = iconKey;
     }
 
-    public static DownloadEntry Placeholder(string text) {
+    public static DownloadEntry Placeholder(string text)
+    {
         return new("", text, Icons.Blank) { IsPlaceholder = true };
     }
 
@@ -37,29 +45,64 @@ public sealed class DownloadEntry {
     private string? CheckBoxIconKey { get; }
 
     public string? Url => Info?.Url;
+    public bool IsLink => Url is not null;
     public string? Warning => Info?.Warning;
     public string? ToolTip => Info?.ToolTip;
     public bool Disabled => IsPlaceholder || (Info?.Disabled ?? false);
 
-    public bool Visited { get; set; }
+    private bool _visited;
 
-    public string IconKey {
-        get {
-            if (IsCheckBox) return CheckBoxIconKey ?? Icons.Blank;
-            if (Info is null) return Icons.Blank;
+    public bool Visited
+    {
+        get => _visited;
+        set => SetField(ref _visited, value);
+    }
 
-            if (Info.HasTag("recommended")) return "recommended";
-            if (Info.HasTag("semi-recommended")) return "semiRecommended";
-            if (Info.HasTag("auto-updates")) return "update";
-            if (Info.HasTag("semi-auto-updates")) return "semiAutoUpdate";
+    private bool _isSelected;
+
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set => SetField(ref _isSelected, value);
+    }
+
+    public string IconKey
+    {
+        get
+        {
+            if (IsCheckBox)
+                return CheckBoxIconKey ?? Icons.Blank;
+            if (Info is null)
+                return Icons.Blank;
+
+            if (Info.HasTag("recommended"))
+                return "recommended";
+            if (Info.HasTag("semi-recommended"))
+                return "semiRecommended";
+            if (Info.HasTag("auto-updates"))
+                return "update";
+            if (Info.HasTag("semi-auto-updates"))
+                return "semiAutoUpdate";
             return Icons.Blank;
         }
     }
 
-    public bool Matches(string sanitizedQuery) {
-        if (Search.Sanitize(Name).Contains(sanitizedQuery, StringComparison.Ordinal)) return true;
+    public bool Matches(string sanitizedQuery)
+    {
+        if (Search.Sanitize(Name).Contains(sanitizedQuery))
+            return true;
 
-        return Info?.AltNames?.Any(alt => Search.Sanitize(alt).Contains(sanitizedQuery, StringComparison.Ordinal))
+        return Info?.AltNames?.Any(alt => Search.Sanitize(alt).Contains(sanitizedQuery))
                ?? false;
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    private void SetField<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
+    {
+        if (EqualityComparer<T>.Default.Equals(field, value))
+            return;
+        field = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 }

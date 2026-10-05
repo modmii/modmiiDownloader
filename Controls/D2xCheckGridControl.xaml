@@ -1,0 +1,26 @@
+<!--
+SPDX-FileCopyrightText: 2026 ModMii
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
+<UserControl x:Class="ModMiiDownloader.Controls.D2xCheckGridControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <GroupBox x:Name="Group" Header="d2x cIOS">
+        <DockPanel LastChildFill="True">
+            <Button x:Name="ToggleButton" Content="Toggle All" DockPanel.Dock="Bottom" Height="26" Margin="0,4,0,0" IsEnabled="False" Click="OnToggleClick" />
+            <TabControl x:Name="Tabs" SelectionChanged="OnTabsSelectionChanged">
+                <TabItem Header="Wii">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Canvas x:Name="WiiCanvas" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="4" />
+                    </ScrollViewer>
+                </TabItem>
+                <TabItem Header="vWii">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Canvas x:Name="vWiiCanvas" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="4" />
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+    </GroupBox>
+</UserControl>

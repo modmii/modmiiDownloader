@@ -1,0 +1,62 @@
+<!--
+SPDX-FileCopyrightText: 2026 ModMii
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
+<UserControl x:Class="ModMiiDownloader.Controls.DownloadListControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:ModMiiDownloader.Controls"
+             Focusable="True"
+             PreviewKeyDown="OnPreviewKeyDown">
+    <Border BorderBrush="{x:Static SystemColors.ControlDarkBrush}" BorderThickness="1" Background="{x:Static SystemColors.WindowBrush}">
+        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <ItemsControl x:Name="Items" AlternationCount="2"
+                          PreviewMouseLeftButtonDown="OnItemsPreviewMouseLeftButtonDown"
+                          PreviewMouseMove="OnItemsPreviewMouseMove"
+                          PreviewMouseLeftButtonUp="OnItemsPreviewMouseLeftButtonUp"
+                          LostMouseCapture="OnItemsLostMouseCapture">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type local:DownloadEntry}">
+                        <Border Padding="3,2" ToolTip="{Binding ToolTip}">
+                            <Border.Background>
+                                <MultiBinding Converter="{StaticResource RowBackgroundConverter}">
+                                    <Binding Path="IsSelected" />
+                                    <Binding RelativeSource="{RelativeSource AncestorType=ContentPresenter}" Path="(ItemsControl.AlternationIndex)" />
+                                </MultiBinding>
+                            </Border.Background>
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{Binding IconKey, Converter={StaticResource IconConverter}}"
+                                       Width="16" Height="16" Margin="2,0,6,0" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Name}" VerticalAlignment="Center">
+                                    <TextBlock.Foreground>
+                                        <MultiBinding Converter="{StaticResource RowForegroundConverter}">
+                                            <Binding Path="Disabled" />
+                                            <Binding Path="IsSelected" />
+                                            <Binding Path="IsLink" />
+                                            <Binding Path="Visited" />
+                                        </MultiBinding>
+                                    </TextBlock.Foreground>
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsLink}" Value="True">
+                                                    <Setter Property="TextDecorations" Value="Underline" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Border>
+</UserControl>

@@ -2,9 +2,9 @@ name: .NET Framework 4.8 application
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "**" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "**" ]
   workflow_dispatch:
 
 jobs:
@@ -13,19 +13,19 @@ jobs:
 
     steps:
     - name: Checkout Code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Setup NuGet
-      uses: NuGet/setup-nuget@v2
+      uses: NuGet/setup-nuget@v3
 
     - name: Setup MSBuild
-      uses: microsoft/setup-msbuild@v2
+      uses: microsoft/setup-msbuild@v3
 
     - name: Restore NuGet Packages
-      run: nuget restore ModMiiDownloader.slnx
+      run: nuget restore ModMiiDownloader.sln
 
     - name: Build Solution
-      run: msbuild ModMiiDownloader.slnx /p:Configuration=Release /p:Platform="Any CPU"
+      run: msbuild ModMiiDownloader.sln /p:Configuration=Release /p:Platform="Any CPU"
 
     - name: Stage and Zip Release Files
       shell: powershell
@@ -37,8 +37,15 @@ jobs:
 
         Compress-Archive -Path "release_stage\*" -DestinationPath "ModMiiDownloader.zip" -Force
 
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v7
+      with:
+        name: ModMiiDownloader
+        path: release_stage
+
     - name: Create Release
-      uses: ncipollo/release-action@v1.21.0
+      if: ${{ vars.SKIP_RELEASE != 'true' }}
+      uses: ncipollo/release-action@v1
       with:
         token: ${{ secrets.GITHUB_TOKEN }}
         artifacts: "ModMiiDownloader.zip"

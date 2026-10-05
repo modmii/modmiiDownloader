@@ -1,0 +1,216 @@
+<!--
+SPDX-FileCopyrightText: 2026 ModMii
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
+<Window x:Class="ModMiiDownloader.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:ModMiiDownloader.Controls"
+        Title="ModMii" Width="900" Height="680" MinWidth="900" MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="Grayscale"
+        RenderOptions.BitmapScalingMode="HighQuality">
+    <!-- CanMinimize is set so that window resizing doesn't freak out via Wine -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TabControl x:Name="Tabs" Grid.Row="0" Margin="4">
+            <TabItem Header="NUS">
+                <UniformGrid Rows="2" Columns="3" Margin="2">
+                    <controls:DownloadListSectionControl x:Name="SecSysMenus" Title="System Menus" Page="nus" Category="sysmenus" />
+                    <controls:DownloadListSectionControl x:Name="SecRealSigned" Title="Non-Fakesigned IOS/MIOS" Page="nus" Category="realsigned" />
+                    <controls:DownloadListSectionControl x:Name="SecFakeSigned" Title="Fakesigned IOS" Page="nus" Category="fakesigned" />
+                    <controls:DownloadListSectionControl x:Name="SecContent" Title="Content Files" Page="nus" Category="content" />
+                    <controls:DownloadListSectionControl x:Name="SecChannels" Title="Channels" Page="nus" Category="channels" />
+                    <controls:DownloadListSectionControl x:Name="SecOtherWads" Title="Other WADs" Page="nus" Category="other" />
+                </UniformGrid>
+            </TabItem>
+
+            <TabItem Header="(v)Wii Apps">
+                <Grid Margin="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <controls:DownloadListSectionControl x:Name="SecExploits" Title="Exploits" Page="wiiHaxx" Category="exploits" Grid.Row="0" Grid.Column="0" />
+                    <controls:DownloadListSectionControl x:Name="SecWiiHomebrew" Title="Wii-Only Homebrew" Page="wiiHaxx" Category="wiiHomebrew" Grid.Row="0" Grid.Column="1" />
+                    <controls:DownloadListSectionControl x:Name="SecBothHomebrew" Title="(v)Wii Homebrew" Page="wiiHaxx" Category="bothHomebrew" Grid.Row="0" Grid.Column="2" Grid.RowSpan="2" />
+                    <controls:DownloadListSectionControl x:Name="SecHbc" Title="Homebrew Channels" Page="wiiHaxx" Category="hbc" Grid.Row="1" Grid.Column="0" />
+                    <controls:DownloadListSectionControl x:Name="SecvWiiHomebrew" Title="vWii Only Homebrew" Page="wiiHaxx" Category="vWiiHomebrew" Grid.Row="1" Grid.Column="1" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="System Menu Themes">
+                <Grid Margin="6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <controls:ThemeGridControl x:Name="ThemesGrid" Grid.Row="0" />
+
+                    <Grid Grid.Row="1" Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" TextWrapping="Wrap" TextAlignment="Center" FontWeight="Bold" FontStyle="Italic" Margin="2"
+                                   Text="ONLY INSTALL THEMES FOR YOUR SPECIFIC SYSTEM MENU VERSION AND REGION!" />
+                        <TextBlock Grid.Column="1" TextWrapping="Wrap" TextAlignment="Center" FontWeight="Bold" FontStyle="Italic" Margin="2"
+                                   Text="DON'T INSTALL THEMES WITHOUT PROTECTION: BOOTMII, PRIILOADER AND NAND BACKUP" />
+                        <TextBlock Grid.Column="2" VerticalAlignment="Center" Margin="8,0,4,0" Text="Channel Effect:" />
+                        <ComboBox x:Name="ChannelEffectCombo" Grid.Column="3" VerticalAlignment="Center" Width="104" SelectedIndex="0">
+                            <ComboBoxItem Content="No-Spin" />
+                            <ComboBoxItem Content="Spin" />
+                            <ComboBoxItem Content="Fast-Spin" />
+                        </ComboBox>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="cIOS &amp; cMIOS">
+                <Grid Margin="2">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34*" />
+                            <ColumnDefinition Width="29*" />
+                            <ColumnDefinition Width="37*" />
+                        </Grid.ColumnDefinitions>
+
+                        <controls:D2xCheckGridControl x:Name="D2xGrid" Grid.Column="0" />
+                        <controls:WaninCheckGridControl x:Name="WaninGrid" Grid.Column="1" />
+                        <Grid Grid.Column="2">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <controls:DownloadListSectionControl x:Name="SecHermes" Title="Hermes cIOS" Page="cios" Category="hermes" Grid.Row="0" />
+                            <controls:DownloadListSectionControl x:Name="SecCmios" Title="cMIOS" Page="cios" Category="cmios" Grid.Row="1" />
+                        </Grid>
+                    </Grid>
+
+                    <Grid Grid.Row="1" Margin="0,6,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="15*" />
+                            <ColumnDefinition Width="28*" />
+                            <ColumnDefinition Width="19*" />
+                            <ColumnDefinition Width="19*" />
+                            <ColumnDefinition Width="19*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button x:Name="D2xSettingsButton" Grid.Column="0" Margin="2" Content="d2x Version&#x0a;Settings" Click="OnD2xSettingsClick" />
+                        <TextBlock Grid.Column="1" Margin="6,2" TextWrapping="Wrap" TextAlignment="Center" FontWeight="Bold"
+                                   Text="Note: The number in brackets indicates the base IOS; e.g., cIOS249 [56] = cIOS in slot 249 based on IOS56" />
+                        <Button x:Name="WiiRecommendedButton" Grid.Column="2" Margin="2" Click="OnWiiRecommendedClick">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{x:Static controls:LegendIcons.Recommended}" Width="16" Height="16" Margin="0,0,4,0" />
+                                <TextBlock Text="Select Recommended&#x0a;(Wii)" TextAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="vWiiRecommendedButton" Grid.Column="3" Margin="2" Click="OnvWiiRecommendedClick">
+                            <StackPanel Orientation="Horizontal">
+                                <Image Source="{x:Static controls:LegendIcons.Recommended}" Width="16" Height="16" Margin="0,0,4,0" />
+                                <TextBlock Text="Select Recommended&#x0a;(vWii)" TextAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                        <TextBlock Grid.Column="4" Margin="6,2" TextWrapping="Wrap" TextAlignment="Center" FontWeight="Bold"
+                                   Text="Unrecommended cIOS are intended for compatibility testing or unique situations" />
+                    </Grid>
+
+                    <TextBlock Grid.Row="2" Margin="0,6,0,0" TextWrapping="Wrap" TextAlignment="Center" FontWeight="Bold"
+                               Text="Note: Only one cIOS can be installed to a slot (e.g. 249); To change a cIOS's slot either use ModMii's Advanced Downloads Menu or open downloaded WADs using ModMii or ShowMiiWads to edit them" />
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Wii U &amp; PC Apps">
+                <UniformGrid Columns="2" Margin="2">
+                    <controls:DownloadListSectionControl x:Name="SecWiiUHomebrew" Title="Wii U Homebrew" Page="misc" Category="wiiuHomebrew" />
+                    <controls:DownloadListSectionControl x:Name="SecPc" Title="PC Programs" Page="misc" Category="pc" />
+                </UniformGrid>
+            </TabItem>
+        </TabControl>
+
+        <Grid Grid.Row="1" Margin="8,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" Width="200" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" FontWeight="Bold"
+                       TextOptions.TextFormattingMode="Ideal"
+                       Text="Some of these files might brick your system if you don't know what you're doing!" />
+
+            <Grid Grid.Column="1" Margin="16,0" VerticalAlignment="Center">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Row="0" Grid.Column="0" Orientation="Horizontal" Margin="0,0,16,3">
+                    <Image Source="{x:Static controls:LegendIcons.Recommended}" Width="16" Height="16" Margin="0,0,4,0" />
+                    <TextBlock Text="Recommended" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,3">
+                    <Image Source="{x:Static controls:LegendIcons.AutoUpdate}" Width="16" Height="16" Margin="0,0,4,0" />
+                    <TextBlock Text="Auto-Updating" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal" Margin="0,0,16,0">
+                    <Image Source="{x:Static controls:LegendIcons.SemiRecommended}" Width="16" Height="16" Margin="0,0,4,0" />
+                    <TextBlock Text="Semi-Recommended" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
+                    <Image Source="{x:Static controls:LegendIcons.SemiAutoUpdate}" Width="16" Height="16" Margin="0,0,4,0" />
+                    <TextBlock Text="Updated when XFlak Remembers" VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+
+            <Button x:Name="SearchButton" Grid.Column="2" Width="90" Height="34" Margin="4,0" Click="OnSearchClick">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="{x:Static controls:LegendIcons.Search}" Width="16" Height="16" Margin="0,0,6,0" />
+                    <TextBlock Text="Search" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+            <Button x:Name="DownloadButton" Grid.Column="3" Width="100" Height="34" Margin="4,0" Click="OnDownloadClick" IsDefault="True">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="{x:Static controls:LegendIcons.Download}" Width="16" Height="16" Margin="0,0,6,0" />
+                    <TextBlock Text="Download" VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <StatusBar Grid.Row="2" MouseLeftButtonUp="OnStatusBarClick">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusLabel" />
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

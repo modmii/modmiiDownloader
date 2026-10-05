@@ -3,29 +3,37 @@
 
 namespace ModMiiDownloader.Model;
 
+using System;
 using System.Runtime.InteropServices;
 
-public static class Platform {
+public static class Platform
+{
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
     private static extern IntPtr GetModuleHandle(string moduleName);
 
     [DllImport("kernel32.dll", CharSet = CharSet.Ansi, ExactSpelling = true)]
     private static extern IntPtr GetProcAddress(IntPtr module, string procName);
 
-    private static bool? _isWine;
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate void WineGetHostVersion(out IntPtr sysname, out IntPtr release);
 
-    /// <summary>true when running under Wine, which exports wine_get_version from ntdll.</summary>
-    public static bool IsWine => _isWine ??= DetectWine();
+    private static readonly string? HostOS = GetHostOS();
 
-    private static bool DetectWine() {
-        try {
-            nint ntdll = GetModuleHandle("ntdll.dll");
-            bool wine = ntdll != IntPtr.Zero && GetProcAddress(ntdll, "wine_get_version") != IntPtr.Zero;
-            Log.Write(wine ? "Running under Wine" : "Running on Windows");
-            return wine;
-        } catch (Exception e) {
-            Log.Error(e, "detect Wine");
-            return false;
-        }
+    public static bool IsWine => HostOS is not null;
+
+    public static bool IsMac => HostOS == "Darwin";
+
+    public static bool IsWayland { get; } =
+        string.Equals(Environment.GetEnvironmentVariable("WINE_HOST_XDG_SESSION_TYPE"), "wayland",
+            StringComparison.OrdinalIgnoreCase);
+
+    private static string? GetHostOS()
+    {
+        IntPtr proc = GetProcAddress(GetModuleHandle("ntdll.dll"), "wine_get_host_version");
+        if (proc == IntPtr.Zero)
+            return null;
+
+        Marshal.GetDelegateForFunctionPointer<WineGetHostVersion>(proc)(out IntPtr sysname, out _);
+        return Marshal.PtrToStringAnsi(sysname) ?? string.Empty;
     }
 }
