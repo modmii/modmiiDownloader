@@ -1739,15 +1739,6 @@
                         "tags": [
                             "vwii-supported"
                         ]
-                    },
-                    {
-                        "id": "Medic",
-                        "name": "WiiMedic",
-                        "toolTip": "A comprehensive diagnostic and health monitoring tool for (v)Wii.",
-                        "tags": [
-                            "auto-updates",
-                            "vwii-supported"
-                        ]
                     }
                 ]
             }
@@ -1869,7 +1860,9 @@
                         "id": "f32",
                         "name": "FAT32 GUI Formatter",
                         "toolTip": "A tool that can format large SD cards and hard drives as FAT32.",
-                        "tags": []
+                        "tags": [
+                            "no-wine"
+                        ]
                     },
                     {
                         "id": "TWBM",
@@ -1880,7 +1873,8 @@
                         ],
                         "toolTip": "Manage Wii/GameCube games, Wii Homebrew apps, covers and cheats. All major formats supported including wbfs, rvz, iso, etc.",
                         "tags": [
-                            "auto-updates"
+                            "auto-updates",
+                            "no-wine"
                         ]
                     },
                     {
@@ -1930,9 +1924,7 @@
                     {
                         "id": "ohnes",
                         "name": "Ohneschwanzenegger",
-                        "altnames": [
-                            "NUS NANDBuilder"
-                        ],
+                        "altnames": [],
                         "toolTip": "aka NUS NANDBuilder; create, format, & write to a nand.bin that can be installed with BootMii or a flash programmer.",
                         "tags": []
                     },
@@ -1946,7 +1938,9 @@
                         "id": "SDTEST",
                         "name": "H2testw",
                         "toolTip": "SD Card and USB Test Tool",
-                        "tags": []
+                        "tags": [
+                            "no-wine"
+                        ]
                     },
                     {
                         "id": "OSC",
@@ -1956,7 +1950,8 @@
                         ],
                         "toolTip": "A tool to download even more homebrew apps using your PC (selection is the same as the Homebrew Browser).\n\nNote this app can also update itself.",
                         "tags": [
-                            "auto-updates"
+                            "auto-updates",
+                            "no-wine"
                         ]
                     },
                     {
@@ -1967,7 +1962,8 @@
                         ],
                         "toolTip": "Manage and convert Gamecube backup files; requires a 64-bit OS (32-bit users can google for 'Gamecube ISO Tool').\n\nNote this app can also update itself.",
                         "tags": [
-                            "auto-updates"
+                            "auto-updates",
+                            "no-wine"
                         ]
                     },
                     {
@@ -1975,7 +1971,8 @@
                         "name": "WiiLink Patcher GUI",
                         "toolTip": "WiiLink Patcher GUI helps you install WiiLink to bring back WiiConnect24 features to your (v)Wii.\n\nNote this app can also detect when there's updates.",
                         "tags": [
-                            "auto-updates"
+                            "auto-updates",
+                            "no-wine"
                         ]
                     },
                     {
@@ -1983,7 +1980,8 @@
                         "name": "NUSGet",
                         "toolTip": "A modern and supercharged NUS downloader that can download content from Nintendo Update Servers.\n\nNote this app can also update itself.",
                         "tags": [
-                            "auto-updates"
+                            "auto-updates",
+                            "no-wine"
                         ]
                     },
                     {
@@ -1991,7 +1989,8 @@
                         "name": "Dolphin",
                         "toolTip": "Wii / Gamecube Emulator; requires 64-bit Windows 10/macOS 11 or newer (older versions of Dolphin from their website support other operating systems).\n\nNote this app can also update itself.",
                         "tags": [
-                            "auto-updates"
+                            "auto-updates",
+                            "no-wine"
                         ]
                     },
                     {
@@ -1999,7 +1998,8 @@
                         "name": "Cemu",
                         "toolTip": "WiiU Emulator; requires a 64-bit OS.\n\nNote this app can also update itself.",
                         "tags": [
-                            "auto-updates"
+                            "auto-updates",
+                            "no-wine"
                         ]
                     },
                     {
@@ -2007,7 +2007,8 @@
                         "name": "Diskitude",
                         "toolTip": "Disk Usage Analyzer",
                         "tags": [
-                            "auto-updates"
+                            "auto-updates",
+                            "no-wine"
                         ]
                     },
                     {
@@ -2015,7 +2016,8 @@
                         "name": "FileZilla",
                         "toolTip": "FTP Client; use it with ftpii or FTPiiU to manage files on your (v)Wii or Wii U.\n\nNote this app can also update itself.",
                         "tags": [
-                            "semi-auto-updates"
+                            "semi-auto-updates",
+                            "no-wine"
                         ]
                     },
                     {
@@ -2023,7 +2025,8 @@
                         "name": "HashMyFiles",
                         "toolTip": "Calculates and compares file hashes, can also be launched from Windows Explorer context menu.",
                         "tags": [
-                            "auto-updates"
+                            "auto-updates",
+                            "no-wine"
                         ]
                     },
                     {
@@ -2039,7 +2042,7 @@
                         "name": "UWUVCI",
                         "toolTip": "Custom build of Ultimate Wii U Virtual Console Injectors (UWUVCI), which is an all-in-one injector for the WiiU.\n\nSupported systems: Wii, GCN, DS, GBA, N64, SNES, NES, Turbo Grafx, MSX",
                         "tags": [
-                            "semi-auto-updates"
+                            "no-wine"
                         ]
                     }
                 ]
