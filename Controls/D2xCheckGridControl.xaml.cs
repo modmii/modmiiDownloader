@@ -72,12 +72,12 @@ public partial class D2xCheckGridControl : UserControl
             {
                 if (!config.IsRecommendedWiiCios(slot, baseIos))
                     continue;
-                RegisterHeart($"c{slot}_{baseIos}_d2x");
+                RegisterHeart($"cIOS{slot}[{baseIos}]-d2x-v10-beta52");
             }
         }
 
         foreach ((int baseIos, int slot) in vWiiRows)
-            RegisterHeart($"c{slot}_{baseIos}_d2x_vWii");
+            RegisterHeart($"cIOS{slot}[{baseIos}]-d2x-vWii");
     }
 
     private void RegisterHeart(string name)
@@ -106,14 +106,14 @@ public partial class D2xCheckGridControl : UserControl
             _wiiReady = true;
 
             foreach ((int baseIos, int[] _) in WiiRows)
-                SetBaseEnabled($"b{baseIos}", $"{baseIos}_d2x$", maps.Wii.HasBase(baseIos));
+                SetBaseEnabled($"b{baseIos}", $"{baseIos}\]-d2x-v10-beta52$", maps.Wii.HasBase(baseIos));
         }
 
         if (maps.vWii is not null)
         {
             _vWiiReady = true;
             foreach ((int baseIos, int _) in vWiiRows)
-                SetBaseEnabled($"bv{baseIos}", $"{baseIos}_d2x_vWii$", maps.vWii.HasBase(baseIos));
+                SetBaseEnabled($"bv{baseIos}", $"{baseIos}\]-d2x-vWii$", maps.vWii.HasBase(baseIos));
         }
 
         UpdateToggleButtonEnabled();
@@ -137,14 +137,14 @@ public partial class D2xCheckGridControl : UserControl
             return;
 
         CheckBoxTools.Check([.. _config.RecommendedWiiCios
-            .Select(cios => _boxes.TryGetValue($"c{cios.Slot}_{cios.Base}_d2x", out CheckBox? box) ? box : null)
+            .Select(cios => _boxes.TryGetValue($"cIOS{cios.Slot}[{cios.Base}]-d2x-v10-beta52", out CheckBox? box) ? box : null)
             .OfType<CheckBox>()]);
     }
 
     public void SelectvWiiRecommended()
     {
         Tabs.SelectedIndex = 1;
-        CheckBoxTools.CheckMatching(_boxes, "_vWii$");
+        CheckBoxTools.CheckMatching(_boxes, "-vWii$");
     }
 
     public string GetSelected()
@@ -183,7 +183,7 @@ public partial class D2xCheckGridControl : UserControl
 
             for (int i = 0; i < slots.Length; i++)
             {
-                CheckBox box = GridFactory.Box($"c{slots[i]}_{baseIos}_d2x", slots[i].ToString(), out _, enabled: false, withHeart: true);
+                CheckBox box = GridFactory.Box($"cIOS{slots[i]}[{baseIos}]-d2x-v10-beta52", slots[i].ToString(), out _, enabled: false, withHeart: true);
                 box.Checked += OnBoxCheckedChanged;
                 box.Unchecked += OnBoxCheckedChanged;
                 Canvas.SetLeft(box, LabelWidth + (i * WiiSlotWidth));
@@ -191,7 +191,7 @@ public partial class D2xCheckGridControl : UserControl
                 box.Width = WiiSlotWidth;
                 box.Height = RowHeight - 2;
                 WiiCanvas.Children.Add(box);
-                _boxes[$"c{slots[i]}_{baseIos}_d2x"] = box;
+                _boxes[$"cIOS{slots[i]}[{baseIos}]-d2x-v10-beta52"] = box;
             }
         }
 
@@ -214,7 +214,7 @@ public partial class D2xCheckGridControl : UserControl
             vWiiCanvas.Children.Add(caption);
             _labels[$"bv{baseIos}"] = caption;
 
-            CheckBox box = GridFactory.Box($"c{slot}_{baseIos}_d2x_vWii", slot.ToString(), out _, enabled: false, withHeart: true);
+            CheckBox box = GridFactory.Box($"cIOS{slot}[{baseIos}]-d2x-vWii", slot.ToString(), out _, enabled: false, withHeart: true);
             box.Checked += OnBoxCheckedChanged;
             box.Unchecked += OnBoxCheckedChanged;
             Canvas.SetLeft(box, LabelWidth + (SlotColumn(slot) * WiiSlotWidth));
@@ -222,7 +222,7 @@ public partial class D2xCheckGridControl : UserControl
             box.Width = WiiSlotWidth;
             box.Height = RowHeight - 2;
             vWiiCanvas.Children.Add(box);
-            _boxes[$"c{slot}_{baseIos}_d2x_vWii"] = box;
+            _boxes[$"cIOS{slot}[{baseIos}]-d2x-vWii"] = box;
         }
 
         vWiiCanvas.Width = LabelWidth + (3 * WiiSlotWidth);
@@ -248,7 +248,7 @@ public partial class D2xCheckGridControl : UserControl
 
     private void OnToggleClick(object sender, RoutedEventArgs e)
     {
-        string pattern = Tabs.SelectedIndex == 0 ? @"c\d+_\d+_d2x$" : "_vWii$";
+        string pattern = Tabs.SelectedIndex == 0 ? @"cIOS\d+\[\d+\]-d2x-v10-beta52$" : "-vWii$";
         CheckBoxTools.ToggleMatching(_boxes, pattern);
     }
 }

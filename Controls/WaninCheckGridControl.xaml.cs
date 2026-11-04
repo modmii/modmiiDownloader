@@ -18,19 +18,19 @@ public partial class WaninCheckGridControl : UserControl
 
     private static readonly (string Label, string Suffix)[] Rows =
     [
-        ("Wanin-v21 [37]", "37_v21"),
-        ("Wanin-v21 [38]", "38_v21"),
-        ("Wanin-v21 [53]", "53_v21"),
-        ("Wanin-v21 [55]", "55_v21"),
-        ("Wanin-v21 [56]", "56_v21"),
-        ("Wanin-v21 [57]", "57_v21"),
-        ("Wanin-v21 [58]", "58_v21"),
-        ("Wanin-v20 [38]", "38_v20"),
-        ("Wanin-v20 [56]", "56_v20"),
-        ("Wanin-v20 [57]", "57_v20"),
-        ("Wanin-v19 [37]", "37_v19"),
-        ("Wanin-v19 [38]", "38_v19"),
-        ("Wanin-v19 [57]", "57_v19"),
+        ("Wanin-v21 [37]", "[37]-v21"),
+        ("Wanin-v21 [38]", "[38]-v21"),
+        ("Wanin-v21 [53]", "[53]-v21"),
+        ("Wanin-v21 [55]", "[55]-v21"),
+        ("Wanin-v21 [56]", "[56]-v21"),
+        ("Wanin-v21 [57]", "[57]-v21"),
+        ("Wanin-v21 [58]", "[58]-v21"),
+        ("Wanin-v20 [38]", "[38]-v20"),
+        ("Wanin-v20 [56]", "[56]-v20"),
+        ("Wanin-v20 [57]", "[57]-v20"),
+        ("Wanin-v19 [37]", "[37]-v19"),
+        ("Wanin-v19 [38]", "[38]-v19"),
+        ("Wanin-v19 [57]", "[57]-v19"),
         ("Wanin-v17b [38]", "v17b"),
         ("Wanin-v14 [38]", "v14"),
     ];
@@ -59,7 +59,7 @@ public partial class WaninCheckGridControl : UserControl
             caption.Height = RowHeight - 2;
             Host.Children.Add(caption);
 
-            CheckBox first = GridFactory.Box($"c249_{suffix}", "249", out _);
+            CheckBox first = GridFactory.Box($"cIOS249{suffix}", "249", out _);
             first.Checked += OnBoxCheckedChanged;
             first.Unchecked += OnBoxCheckedChanged;
             Canvas.SetLeft(first, LabelWidth + 2);
@@ -67,9 +67,9 @@ public partial class WaninCheckGridControl : UserControl
             first.Width = SlotWidth;
             first.Height = CheckBoxHeight;
             Host.Children.Add(first);
-            _boxes[$"c249_{suffix}"] = first;
+            _boxes[$"cIOS249{suffix}"] = first;
 
-            CheckBox second = GridFactory.Box($"c250_{suffix}", "250", out _);
+            CheckBox second = GridFactory.Box($"cIOS250{suffix}", "250", out _);
             second.Checked += OnBoxCheckedChanged;
             second.Unchecked += OnBoxCheckedChanged;
             Canvas.SetLeft(second, LabelWidth + SlotWidth + 4);
@@ -77,7 +77,7 @@ public partial class WaninCheckGridControl : UserControl
             second.Width = SlotWidth;
             second.Height = CheckBoxHeight;
             Host.Children.Add(second);
-            _boxes[$"c250_{suffix}"] = second;
+            _boxes[$"cIOS250{suffix}"] = second;
         }
 
         Host.Width = LabelWidth + (2 * SlotWidth) + 4;
