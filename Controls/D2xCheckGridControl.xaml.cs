@@ -106,14 +106,14 @@ public partial class D2xCheckGridControl : UserControl
             _wiiReady = true;
 
             foreach ((int baseIos, int[] _) in WiiRows)
-                SetBaseEnabled($"b{baseIos}", $"{baseIos}\]-d2x-v10-beta52$", maps.Wii.HasBase(baseIos));
+                SetBaseEnabled($"b{baseIos}", $"{baseIos}\\]-d2x-v10-beta52$", maps.Wii.HasBase(baseIos));
         }
 
         if (maps.vWii is not null)
         {
             _vWiiReady = true;
             foreach ((int baseIos, int _) in vWiiRows)
-                SetBaseEnabled($"bv{baseIos}", $"{baseIos}\]-d2x-vWii$", maps.vWii.HasBase(baseIos));
+                SetBaseEnabled($"bv{baseIos}", $"{baseIos}\\]-d2x-vWii$", maps.vWii.HasBase(baseIos));
         }
 
         UpdateToggleButtonEnabled();
