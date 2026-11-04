@@ -31,8 +31,8 @@ public partial class WaninCheckGridControl : UserControl
         ("Wanin-v19 [37]", "[37]-v19"),
         ("Wanin-v19 [38]", "[38]-v19"),
         ("Wanin-v19 [57]", "[57]-v19"),
-        ("Wanin-v17b [38]", "v17b"),
-        ("Wanin-v14 [38]", "v14"),
+        ("Wanin-v17b [38]", "-v17b"),
+        ("Wanin-v14 [38]", "-v14"),
     ];
 
     private readonly Dictionary<string, CheckBox> _boxes = [];
