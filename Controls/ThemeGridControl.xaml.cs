@@ -23,21 +23,21 @@ public partial class ThemeGridControl : UserControl
 
     private static readonly (string Caption, string Key, bool HasWads)[] Rows =
     [
-        ("4.3U", "43U", true),
-        ("4.2U", "42U", true),
-        ("4.1U", "41U", true),
-        ("4.3E", "43E", true),
-        ("4.2E", "42E", true),
-        ("4.1E", "41E", true),
-        ("4.3J", "43J", true),
-        ("4.2J", "42J", true),
-        ("4.1J", "41J", true),
-        ("4.3K", "43K", true),
-        ("4.2K", "42K", true),
-        ("4.1K", "41K", true),
-        ("vWii U", "vU", false),
-        ("vWii E", "vE", false),
-        ("vWii J", "vJ", false),
+        ("4.3U", "4.3U", true),
+        ("4.2U", "4.2U", true),
+        ("4.1U", "4.1U", true),
+        ("4.3E", "4.3E", true),
+        ("4.2E", "4.2E", true),
+        ("4.1E", "4.1E", true),
+        ("4.3J", "4.3J", true),
+        ("4.2J", "4.2J", true),
+        ("4.1J", "4.1J", true),
+        ("4.3K", "4.3K", true),
+        ("4.2K", "4.2K", true),
+        ("4.1K", "4.1K", true),
+        ("vWii U", "vWiiU", false),
+        ("vWii E", "vWiiE", false),
+        ("vWii J", "vWiiJ", false),
     ];
 
     private readonly List<Column> _columns = [];
