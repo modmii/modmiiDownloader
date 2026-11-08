@@ -241,10 +241,10 @@ public partial class ThemeGridControl : UserControl
         }
 
         public string TogglePattern => IsWad
-            ? $@"{Prefix}\d\d._W"
+            ? $@"{Prefix}.+_W"
             : Theme == StockTheme
                 ? "O_"
-                : $@"{Prefix}...?$";
+                : $@"{Prefix}.+$";
     }
 
     private static Button HeaderButton(string caption)
