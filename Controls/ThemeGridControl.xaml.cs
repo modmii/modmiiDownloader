@@ -244,7 +244,7 @@ public partial class ThemeGridControl : UserControl
             ? $@"{Prefix}.+_W"
             : Theme == StockTheme
                 ? "O_"
-                : $@"{Prefix}.+$";
+                : $@"{Prefix}(?!.*_W$).+$";
     }
 
     private static Button HeaderButton(string caption)
