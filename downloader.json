@@ -2186,6 +2186,9 @@
                     {
                         "id": "evWii",
                         "name": "Enhanced vWii",
+                        "altnames": [
+                            "evWii"
+                        ],
                         "toolTip": "An Aroma plugin to enhance the vWii mode.",
                         "tags": [
                             "auto-updates"
