@@ -1163,27 +1163,35 @@
             "exploits": {
                 "item": [
                     {
+                        "id": "Contentbomb",
+                        "name": "Contentbomb",
+                        "toolTip": "SD Card required; SDHC and SDXC also work on System Menu 4.0 or higher; can launch both DOLs and ELFs; works on all Wii & vWii System Menu versions.\n\nInstructional video @ https://youtu.be/iCwaPCUy8KM",
+                        "tags": [
+                            "vwii-supported"
+                        ]
+                    },
+                    {
                         "id": "BB1",
                         "name": "Bannerbomb v1 [3.0-4.1]",
-                        "toolTip": "<=2GB SD Card required; larger SDHC and SDXC also work if on System Menu 4.0 or 4.1; can launch both DOLs and ELFs; works on Wii only.",
+                        "toolTip": "<=2GB SD Card required; larger SDHC and SDXC also work if on System Menu 4.0 or 4.1; can launch both DOLs and ELFs; works on Wii only.\n\nInstructional video @ https://youtu.be/eUvr89U-l9s",
                         "tags": []
                     },
                     {
                         "id": "BB2",
                         "name": "Bannerbomb v2 [4.2]",
-                        "toolTip": "SD Card required; SDHC and SDXC also work; can launch both DOLs and ELFs; works on Wii only.",
+                        "toolTip": "SD Card required; SDHC and SDXC also work; can launch both DOLs and ELFs; works on Wii only.\n\nInstructional video @ https://youtu.be/mZ9qHBmv8Gg",
                         "tags": []
                     },
                     {
                         "id": "Wilbrand",
-                        "name": "Wilbrand",
-                        "toolTip": "MailBox Bomb, similar to Letterbomb; technically, it also works on lower System Menus (see https://wilbrand.donut.eu.org), but ModMii uses Bannerbomb for those.\n\nSD Card required; SDHC and SDXC also work on System Menu 4.0 or higher; can launch both DOLs and ELFs; works on Wii only.",
+                        "name": "Wilbrand [3.0-4.3]",
+                        "toolTip": "MailBox Bomb, similar to Letterbomb.\n\nSD Card required; SDHC and SDXC also work on System Menu 4.0 or higher; can launch both DOLs and ELFs; works on Wii only.\n\nInstructional video @ https://youtu.be/n2CQFbF9jDM",
                         "tags": []
                     },
                     {
                         "id": "smash",
                         "name": "Smash Stack",
-                        "toolTip": "Requires Super Smash Brothers Brawl and a <=2GB SD card (SDHC and SDXC do not work); can launch ELFs but not DOLs; works on Wii and vWii.",
+                        "toolTip": "Requires Super Smash Brothers Brawl and a <=2GB SD card (SDHC and SDXC do not work); can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/ZJK_OMy0zzM",
                         "tags": [
                             "vwii-supported"
                         ]
@@ -1191,7 +1199,7 @@
                     {
                         "id": "Bathaxx",
                         "name": "Bathaxx [U/E/J]",
-                        "toolTip": "Requires LEGO Batman, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.",
+                        "toolTip": "Requires LEGO Batman, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/Mmj-WzXQ2RA",
                         "tags": [
                             "vwii-supported"
                         ]
@@ -1199,7 +1207,7 @@
                     {
                         "id": "TOS",
                         "name": "Eri HaKawai [U/E/J]",
-                        "toolTip": "Requires Tales of Symphonia: Dawn of the New World, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.",
+                        "toolTip": "Requires Tales of Symphonia: Dawn of the New World, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/7snvc_fGqyw",
                         "tags": [
                             "vwii-supported"
                         ]
@@ -1207,7 +1215,7 @@
                     {
                         "id": "pwns",
                         "name": "Indiana Pwns [U/E/J]",
-                        "toolTip": "Requires LEGO Indiana Jones, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.",
+                        "toolTip": "Requires LEGO Indiana Jones, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/bK-yykzV4Sc",
                         "tags": [
                             "vwii-supported"
                         ]
@@ -1215,7 +1223,7 @@
                     {
                         "id": "ROTJ",
                         "name": "Return of the Jodi [U/E/J]",
-                        "toolTip": "Requires LEGO Star Wars, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.",
+                        "toolTip": "Requires LEGO Star Wars, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/K9IFu6sA0Rc",
                         "tags": [
                             "vwii-supported"
                         ]
@@ -1223,7 +1231,7 @@
                     {
                         "id": "YUGI",
                         "name": "YU-GI-OWNED! [U/E/J]",
-                        "toolTip": "Requires Yu-Gi-Oh! 5D, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck or classic controller; can launch ELFs but not DOLs; works on Wii and vWii.",
+                        "toolTip": "Requires Yu-Gi-Oh! 5D, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck or classic controller; can launch ELFs but not DOLs; works on Wii and vWii.\n\nInstructional video @ https://youtu.be/C0AR8Esi20Y",
                         "tags": [
                             "vwii-supported"
                         ]
@@ -1231,13 +1239,13 @@
                     {
                         "id": "Twi",
                         "name": "Twilight Hack 1 [<3.4 U/E/J]",
-                        "toolTip": "Version 0.1beta1 is compatible with System Menus up to 3.3, 0.1beta2 is compatible with System Menu 3.4.\n\nRequires The Legend of Zelda: Twilight Princess, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch both DOLs and ELFs; works on Wii only.",
+                        "toolTip": "Version 0.1beta1 is compatible with System Menus up to 3.3, 0.1beta2 is compatible with System Menu 3.4.\n\nRequires The Legend of Zelda: Twilight Princess, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch both DOLs and ELFs; works on Wii only.\n\nInstructional video @ https://youtu.be/n2CQFbF9jDM",
                         "tags": []
                     },
                     {
                         "id": "Twi2",
                         "name": "Twilight Hack 2 [3.4 U/E/J]",
-                        "toolTip": "Version 0.1beta1 is compatible with System Menus up to 3.3, 0.1beta2 is compatible with System Menu 3.4.\n\nRequires The Legend of Zelda: Twilight Princess, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch both DOLs and ELFs; works on Wii only.",
+                        "toolTip": "Version 0.1beta1 is compatible with System Menus up to 3.3, 0.1beta2 is compatible with System Menu 3.4.\n\nRequires The Legend of Zelda: Twilight Princess, a <=2GB SD card (SDHC and SDXC do not work) and a nunchuck; can launch both DOLs and ELFs; works on Wii only.\n\nInstructional video @ https://youtu.be/n2CQFbF9jDM",
                         "tags": []
                     },
                     {

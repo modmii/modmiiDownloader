@@ -50,7 +50,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
                     <controls:DownloadListSectionControl x:Name="SecWiiHomebrew" Title="Wii-Only Homebrew" Page="wiiHaxx" Category="wiiHomebrew" Grid.Row="0" Grid.Column="1" />
                     <controls:DownloadListSectionControl x:Name="SecBothHomebrew" Title="(v)Wii Homebrew" Page="wiiHaxx" Category="bothHomebrew" Grid.Row="0" Grid.Column="2" Grid.RowSpan="2" />
                     <controls:DownloadListSectionControl x:Name="SecHbc" Title="Homebrew Channels" Page="wiiHaxx" Category="hbc" Grid.Row="1" Grid.Column="0" />
-                    <controls:DownloadListSectionControl x:Name="SecvWiiHomebrew" Title="vWii Only Homebrew" Page="wiiHaxx" Category="vWiiHomebrew" Grid.Row="1" Grid.Column="1" />
+                    <controls:DownloadListSectionControl x:Name="SecvWiiHomebrew" Title="vWii-Only Homebrew" Page="wiiHaxx" Category="vWiiHomebrew" Grid.Row="1" Grid.Column="1" />
                 </Grid>
             </TabItem>
 
@@ -107,8 +107,8 @@ SPDX-License-Identifier: GPL-3.0-or-later
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
-                            <controls:DownloadListSectionControl x:Name="SecHermes" Title="Hermes cIOS" Page="cios" Category="hermes" Grid.Row="0" />
-                            <controls:DownloadListSectionControl x:Name="SecCmios" Title="cMIOS" Page="cios" Category="cmios" Grid.Row="1" />
+                            <controls:DownloadListSectionControl x:Name="SecHermes" Title="Hermes cIOS (Legacy)" Page="cios" Category="hermes" Grid.Row="0" />
+                            <controls:DownloadListSectionControl x:Name="SecCmios" Title="cMIOS (Legacy)" Page="cios" Category="cmios" Grid.Row="1" />
                         </Grid>
                     </Grid>
 

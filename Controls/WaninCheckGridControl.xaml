@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-3.0-or-later
 <UserControl x:Class="ModMiiDownloader.Controls.WaninCheckGridControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <GroupBox Header="Waninkoko cIOS">
+    <GroupBox Header="Waninkoko cIOS (Legacy)">
         <DockPanel LastChildFill="True">
             <Button x:Name="ToggleButton" Content="Toggle All" DockPanel.Dock="Bottom" Height="26" Margin="0,4,0,0" Click="OnToggleClick" />
             <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
